@@ -1,0 +1,7 @@
+<p class="text-center fs-2 fw-bold mt-4 bg-light bg-gradient">Produtos</p>
+
+<div class="container text-center">
+  @for (item of produtos; track item.id) {
+    <app-product-card [produtoRecebido]="item"></app-product-card>
+  }
+</div>
