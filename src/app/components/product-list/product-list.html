@@ -2,6 +2,14 @@
 
 <div class="container text-center">
   @for (item of produtos; track item.id) {
-    <app-product-card [produtoRecebido]="item"></app-product-card>
+    <app-product-card
+      [produtoRecebido]="item"
+      (abrirDetalhes)="receberDetalhes($event)"
+    ></app-product-card>
+    <br />
+
+    @if (produtoSelecionadoId === item.id) {
+      <app-details [produtoRecebido]="item"></app-details>
+    }
   }
 </div>

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-product-card',
@@ -8,10 +8,15 @@ import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 })
 export class ProductCard {
   @Input() produtoRecebido!: any;
-  @Output() detalhes = new EventEmitter();
+
+  // quando envia o produto, tem que enviar o que estiver no método verDetalhes.
+  @Output() abrirDetalhes = new EventEmitter();
+  //Vai emitir algo para o PAI - product list, nesse caso vai ser o array inteiro da API
+
+  someBotaoDetalhes = false;
 
   verDetalhes() {
-    this.detalhes.emit(this.produtoRecebido.id);
-    console.log(this.produtoRecebido.id);
+    this.abrirDetalhes.emit(this.produtoRecebido);
+    this.someBotaoDetalhes = true;
   }
 }
