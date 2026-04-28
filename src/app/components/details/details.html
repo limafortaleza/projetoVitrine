@@ -1,11 +1,12 @@
 <div class="card" style="width: 18rem">
-
   <img [src]="produtoRecebido.image" class="card-img-top" alt="..." />
-  <div class="card-body">
-    <h5 class="card-title">{{ produtoRecebido.title }}</h5>
-    <p>R$ {{ produtoRecebido.price }}</p>
-    <p>Categoria: <strong>{{ produtoRecebido.category }}</strong></p>
-    <p>Count:{{produtoRecebido.rating.count}}</p>
-    <a href="#" class="btn btn-primary">Adicionar ao carrinho</a>
+  <div class="card-body text-center">
+    <!-- <h5 class="card-title">{{ produtoRecebido.title }}</h5> -->
+    <p class=""> $ {{ produtoRecebido.price }}</p>
+    <p>
+      Categoria: <strong>{{ produtoRecebido.category }}</strong>
+    </p>
+
+    <a href="" class="btn btn-primary">Adicionar ao carrinho</a>
   </div>
 </div>

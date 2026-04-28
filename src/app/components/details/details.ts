@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output,EventEmitter } from '@angular/core';
 
 
 @Component({
@@ -10,5 +10,12 @@ import { Component, Input } from '@angular/core';
 export class Details {
 
   @Input () produtoRecebido!: any;
+
+  @Output() fecharDetalhes = new EventEmitter();
+
+
+  adicionarAoCarrinho(){
+    alert('Produto adicionado ao carrinho');
+  }
 
 }

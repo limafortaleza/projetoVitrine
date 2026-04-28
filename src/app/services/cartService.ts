@@ -4,8 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class Cart {
-
-itens:any[] = [];
+  itens: any[] = [];
 
   adicionarAoCarrinho(produto: any) {
     this.itens.push(produto);
@@ -20,7 +19,3 @@ itens:any[] = [];
     return this.itens;
   }
 }
-
-
-
-

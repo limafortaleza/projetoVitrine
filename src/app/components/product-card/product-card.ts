@@ -13,10 +13,7 @@ export class ProductCard {
   @Output() abrirDetalhes = new EventEmitter();
   //Vai emitir algo para o PAI - product list, nesse caso vai ser o array inteiro da API
 
-  someBotaoDetalhes = false;
-
   verDetalhes() {
     this.abrirDetalhes.emit(this.produtoRecebido);
-    this.someBotaoDetalhes = true;
   }
 }
