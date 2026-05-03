@@ -1,21 +1,41 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Cart {
-  itens: any[] = [];
+  //BehaviorSubject serve para avisar a qualquer componente que o carrinho foi alterado.
+
+  private itensSubject = new BehaviorSubject<any[]>([]);
+  itens$ = this.itensSubject.asObservable();
+
+  // itens: any[] = [];
 
   adicionarAoCarrinho(produto: any) {
-    this.itens.push(produto);
+    const itensAtuais = this.itensSubject.value;
+    this.itensSubject.next([...itensAtuais, produto]);
+  }
+
+  somarValores() {
+    let total = 0;
+    this.itensSubject.value.forEach((item: any) => {
+      total += item.price;
+    });
+    return total;
   }
 
   obterQuantidade(): number {
-    return this.itens.length;
+    return this.itensSubject.value.length;
+  }
+
+  removerItem(index: number) {
+    const itens = this.itensSubject.value;
+    itens.splice(index, 1);
+    this.itensSubject.next([...itens]);
   }
 
   limparCarrinho() {
-    this.itens = [];
-    return this.itens;
+    this.itensSubject.next([]);
   }
 }

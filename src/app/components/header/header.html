@@ -1,13 +1,18 @@
-<header class="container shadow-sm mt-4 mb-4">
+<header class="bg-light text-dark py-4 border-bottom border-top shadow-sm mb-4">
   <mat-toolbar>
     <div class="mx-auto d-flex align-items-center">
       <mat-icon class="me-2">storefront</mat-icon>
       <span class="fs-2 fw-bold">Minha Vitrine</span>
     </div>
     <div>
-      <p>
-        {{this.injetarCarrinho.obterQuantidade()}}
-      </p>
+      @if (this.injetarCarrinho.obterQuantidade() <= 0) {
+        <p class="fw-bold">Carrinho vazio!</p>
+      } @else {
+        <p class="fw-bold">🛒 {{ this.injetarCarrinho.obterQuantidade() }} item(s) no Carrinho</p>
+        <p class="fw-bold">Total: $ {{ this.injetarCarrinho.somarValores() }}</p>
+        <button>Fechar compra</button>
+        <button [routerLink]="['']">Continuar Comprando</button>
+      }
     </div>
   </mat-toolbar>
 </header>

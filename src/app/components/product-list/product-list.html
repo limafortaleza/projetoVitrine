@@ -7,17 +7,27 @@
   </div>
 }
 
+<input
+  type="text"
+  class="form-control mb-3"
+  placeholder="Buscar produto..."
+  [formControl]="busca"
+/>
+
+<!-- <div class="row">
+  @for (produto of (produtosFiltrados$ | async); track produto.title) {
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="card p-3">
+        {{ produto.title }}
+      </div>
+    </div>
+  }
+</div> -->
+
 <div class="container">
   <p class="text-center mb-4 fs-2 fw-bold mt-4 bg-light bg-gradient">Lista de Produtos</p>
-  @for (item of produtos; track item.id) {
-    <app-product-card
-      [produtoRecebido]="item"
-      (abrirDetalhes)="receberDetalhes($event)"
-    ></app-product-card>
+  @for (item of produtosFiltrados$ | async; track item.id) {
+    <app-product-card [produtoRecebido]="item"></app-product-card>
     <br />
-
-    @if (produtoSelecionadoId === item.id) {
-      <app-details [produtoRecebido]="item"></app-details>
-    }
   }
 </div>

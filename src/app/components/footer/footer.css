@@ -1,28 +1,6 @@
-.meu-rodape {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background-color: rgb(44, 45, 46);
-  color: white;
-  padding: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.meu-rodape p {
-  margin: 0;
-  padding: 0;
-}
-
-.rodape-links a {
-  text-decoration: none;
-  color: white;
-  margin-left: 16px;
-}
-
 @media (max-width: 768px) {
   .meu-rodape {
+    display: flex; /* Essencial: ativa o flexbox apenas no mobile */
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -33,5 +11,6 @@
   .rodape-links {
     flex-direction: column;
     align-items: center;
+    gap: 15px; /* Substitui o gap-4 do Bootstrap por um espaçamento melhor no celular */
   }
 }

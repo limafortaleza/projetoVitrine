@@ -1,12 +1,53 @@
-<div class="card" style="width: 18rem">
-  <img [src]="produtoRecebido.image" class="card-img-top" alt="..." />
-  <div class="card-body text-center">
-    <!-- <h5 class="card-title">{{ produtoRecebido.title }}</h5> -->
-    <p class=""> $ {{ produtoRecebido.price }}</p>
-    <p>
-      Categoria: <strong>{{ produtoRecebido.category }}</strong>
-    </p>
+@if (produtoRecebido()) {
+  <div
+    class="card mx-auto mt-5 border border-light-subtle shadow-sm rounded-4 p-4 bg-white"
+    style="max-width: 22rem"
+  >
+    <h5 class="card-title text-center mb-4 fw-bold text-dark">
+      {{ produtoRecebido().title }}
+    </h5>
 
-    <a href="" class="btn btn-primary">Adicionar ao carrinho</a>
+    <div class="text-center mb-4">
+      <img
+        [src]="produtoRecebido().image"
+        class="img-fluid"
+        style="max-height: 220px; object-fit: contain"
+        alt="Imagem do produto"
+      />
+    </div>
+
+    <div class="card-body text-center p-0">
+      <h3 class="fw-bold mb-2">$ {{ produtoRecebido().price }}</h3>
+
+      <p class="text-muted small text-uppercase mb-3">
+        Categoria: <strong>{{ produtoRecebido().category }}</strong>
+      </p>
+
+      <p class="text-secondary small mb-4 line-clamp">
+        {{ produtoRecebido().description }}
+      </p>
+
+      <div class="container">
+        <div class="row gap-4 justify-content-center">
+          <button
+            (click)="adicionarAoCarrinho(produtoRecebido())"
+            class="btn btn-dark w-50 rounded-3 py-2 fw-semibold shadow-sm"
+          >
+            Adicionar item
+          </button>
+
+          <button (click)="removerDoCarrinho(produtoRecebido())" class="btn btn-dark w-50 rounded-3 py-2 fw-semibold shadow-sm">
+            Remover item
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+} @else {
+  <div class="text-center mt-5">
+    <div class="spinner-border text-secondary" role="status">
+      <span class="visually-hidden">Carregando detalhes...</span>
+    </div>
+    <p class="mt-2 text-muted">Buscando informações do produto...</p>
+  </div>
+}
