@@ -1,18 +1,39 @@
-<header class="bg-light text-dark py-4 border-bottom border-top shadow-sm mb-4">
-  <mat-toolbar>
-    <div class="mx-auto d-flex align-items-center">
-      <mat-icon class="me-2">storefront</mat-icon>
-      <span class="fs-2 fw-bold">Minha Vitrine</span>
+<header class="bg-light border-bottom shadow-sm mb-4">
+  <div class="container py-3">
+    <div class="row align-items-center">
+      <!-- 🔹 Logo / Título -->
+      <div class="col-md-6 d-flex align-items-center">
+        <i class="bi bi-shop fs-3 me-2"></i>
+        <span class="fs-3 fw-bold">Minha Vitrine</span>
+      </div>
+
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        @if (this.injetarCarrinho.obterQuantidade() <= 0) {
+          <span class="fw-semibold text-muted"
+            >🛒 {{ this.injetarCarrinho.obterQuantidade() }} item(s)</span
+          >
+        } @else {
+          <div
+            class="d-flex flex-column flex-md-row justify-content-md-end align-items-md-center gap-2"
+          >
+            <span class="fw-semibold">
+              🛒 {{ this.injetarCarrinho.obterQuantidade() }} item(s)
+            </span>
+
+            <span class="fw-semibold"> Total: R$ {{ this.injetarCarrinho.somarValores() }} </span>
+
+            <button class="btn btn-dark btn-sm px-3" [routerLink]="['/checkout']"]>Finalizar compra</button>
+
+            <button class="btn btn-outline-dark btn-sm px-3" [routerLink]="['']">
+              Continuar comprando
+            </button>
+
+            <button class="btn btn-outline-dark btn-sm px-3" (click)="limparCarrinho()">
+              Esvaziar 🛒
+            </button>
+          </div>
+        }
+      </div>
     </div>
-    <div>
-      @if (this.injetarCarrinho.obterQuantidade() <= 0) {
-        <p class="fw-bold">Carrinho vazio!</p>
-      } @else {
-        <p class="fw-bold">🛒 {{ this.injetarCarrinho.obterQuantidade() }} item(s) no Carrinho</p>
-        <p class="fw-bold">Total: $ {{ this.injetarCarrinho.somarValores() }}</p>
-        <button>Fechar compra</button>
-        <button [routerLink]="['']">Continuar Comprando</button>
-      }
-    </div>
-  </mat-toolbar>
+  </div>
 </header>

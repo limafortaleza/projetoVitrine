@@ -1,20 +1,13 @@
-<div class="container mt-4">
-  <div class="row">
-    <div class="card h-100 text-start border-2">
-      <div class="card-body d-flex align-items-center justify-content-center flex-column">
-        <h5 class="card-title text-center">{{ produtoRecebido.title | uppercase }}</h5>
-        <img
-          class="w-50 h-50 d-block"
-          [src]="produtoRecebido.image"
-          alt=""
-        />
-        <!-- <p class="card-text me-3">{{ produtoRecebido.description }}</p> -->
-        <div>
-          <button [routerLink]="['/produto', produtoRecebido.id]" class="btn btn-primary mt-auto">
-            Detalhes
-          </button>
-        </div>
-      </div>
-    </div>
+<div class="card h-100 border-2">
+  <div class="card-body d-flex flex-column align-items-center">
+    <h5 class="card-title text-center">
+      {{ produtoRecebido.title | uppercase | truncate:15}}
+    </h5>
+
+    <img [src]="produtoRecebido.image" class="img-fluid mb-3 object-fit: contain" [alt]="produtoRecebido.title" />
+
+    <button [routerLink]="['/produto', produtoRecebido.id]" class="mt-auto btn btn-dark w-50 rounded-3 py-2 fw-semibold shadow-sm">
+      Detalhes
+    </button>
   </div>
 </div>

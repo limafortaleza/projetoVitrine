@@ -1,10 +1,11 @@
+import { TruncatePipe } from './../../pipe/truncate-pipe';
 import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule, CommonModule, TruncatePipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })

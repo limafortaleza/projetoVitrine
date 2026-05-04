@@ -1,0 +1,68 @@
+<div class="container mt-5 bg-light p-5 rounded-3">
+  <form [formGroup]="checkoutForm" (ngSubmit)="finalizarPedido()">
+    <div class="mb-3">
+      <label for="nome" class="form-label">Nome completo:</label>
+      <input type="text" id="nome" class="form-control" formControlName="nome" />
+      @if (checkoutForm.get('nome')?.invalid && checkoutForm.get('nome')?.touched) {
+        <small class="text-danger">Nome é obrigatório e precisa ter 3 letras ou mais.</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">E-mail:</label>
+      <input type="email" id="email" class="form-control" formControlName="email" />
+      @if (checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched) {
+        <small class="text-danger">Digite um e-mail válido.</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="endereco" class="form-label">Endereço:</label>
+      <input type="text" id="endereco" class="form-control" formControlName="endereco" />
+      @if (checkoutForm.get('endereco')?.invalid && checkoutForm.get('endereco')?.touched) {
+        <small class="text-danger">Campo obrigatório.</small>
+      }
+    </div>
+
+    <h2 class="mt-4">Dados do Cartão</h2>
+
+    <div class="mb-3">
+      <label class="form-label">Número do Cartão</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="numeroCartao"
+        maxlength="16"
+        placeholder="0000000000000000"
+      />
+
+      @if (checkoutForm.get('numeroCartao')?.invalid && checkoutForm.get('numeroCartao')?.touched) {
+        <small class="text-danger">Cartão inválido (deve ter exatamente 16 dígitos).</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Código de Segurança</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="codigoSeguranca"
+        maxlength="3"
+        placeholder="000"
+      />
+
+      @if (
+        checkoutForm.get('codigoSeguranca')?.invalid && checkoutForm.get('codigoSeguranca')?.touched
+      ) {
+        <small class="text-danger">Código inválido (deve ter exatamente 3 dígitos).</small>
+      }
+    </div>
+    @if (this.checkoutForm.valid) {
+      <button class="btn btn-outline-dark btn-sm px-3" type="submit">Confirmar pedido</button>
+    } @else {
+      <button class="btn btn-outline-dark btn-sm px-3 disabled" type="submit">
+        Confirmar pedido
+      </button>
+    }
+  </form>
+</div>

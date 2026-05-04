@@ -2,10 +2,12 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProductsService } from '../../services/productsService';
 import { Cart } from '../../services/cartService';
+import { CurrencyPipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-details',
-  imports: [],
+  imports: [CurrencyPipe, RouterModule],
   templateUrl: './details.html',
   styleUrl: './details.css',
 })

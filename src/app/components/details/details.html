@@ -17,11 +17,13 @@
     </div>
 
     <div class="card-body text-center p-0">
-      <h3 class="fw-bold mb-2">$ {{ produtoRecebido().price }}</h3>
+      <h3 class="fw-bold mb-2">{{ produtoRecebido().price | currency: 'BRL' }}</h3>
 
       <p class="text-muted small text-uppercase mb-3">
         Categoria: <strong>{{ produtoRecebido().category }}</strong>
       </p>
+      <p><strong>Avaliação:</strong> ⭐ {{ produtoRecebido().rating.rate }} / 5</p>
+      <p><strong>Total de Avaliações:</strong> {{ produtoRecebido().rating.count }}</p>
 
       <p class="text-secondary small mb-4 line-clamp">
         {{ produtoRecebido().description }}
@@ -31,13 +33,13 @@
         <div class="row gap-4 justify-content-center">
           <button
             (click)="adicionarAoCarrinho(produtoRecebido())"
-            class="btn btn-dark w-50 rounded-3 py-2 fw-semibold shadow-sm"
+            class="btn btn-dark w-100 rounded-3 py-2 fw-semibold shadow-sm"
           >
             Adicionar item
           </button>
 
-          <button (click)="removerDoCarrinho(produtoRecebido())" class="btn btn-dark w-50 rounded-3 py-2 fw-semibold shadow-sm">
-            Remover item
+          <button [routerLink]="['']" class="btn btn-outline-secondary w-100 mt-2">
+            Voltar para vitrine
           </button>
         </div>
       </div>
