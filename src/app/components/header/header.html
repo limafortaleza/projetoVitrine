@@ -1,42 +1,40 @@
-<header class="bg-light border-bottom shadow-sm mb-4">
-  <div class="container py-3">
-    <div class="row align-items-center">
-      <!-- 🔹 Logo / Título -->
-      <div class="col-md-6 d-flex align-items-center">
-        <i class="bi bi-shop fs-3 me-2"></i>
-        <span class="fs-3 fw-bold">Minha Vitrine</span>
-      </div>
+<div class="container meu-header  bg-light border-bottom shadow-sm mb-4 mt-4 py-2">
+  <div class="row align-items-center">
+    <!-- 🔹 Logo -->
+    <div class="col-md-6 d-flex vitrine">
+      <span class="fs-2 fw-bold ">Minha Vitrine</span>
+    </div>
 
-      <div class="col-md-6 text-md-end mt-3 mt-md-0">
-        @if (this.injetarCarrinho.obterQuantidade() <= 0) {
-          <span class="fw-semibold text-muted"
-            >🛒 {{ this.injetarCarrinho.obterQuantidade() }} item(s)</span
-          >
-        } @else {
-          <div
-            class="d-flex flex-column flex-md-row justify-content-md-end align-items-md-center gap-2"
-          >
-            <span class="fw-semibold">
-              🛒 {{ this.injetarCarrinho.obterQuantidade() }} item(s)
-            </span>
+    <!-- 🔹 Carrinho -->
+    <div class="elementos col-md-6 text-md-end mt-3 mt-md-0 ">
+      @if (injetarCarrinho.obterQuantidade() <= 0) {
+        <span class="fw-semibold text-muted">
+          {{ injetarCarrinho.obterQuantidade() }} item(s) 🛒
+        </span>
+      } @else {
+        <div class="elementos d-flex gap-2 align-items-center justify-content-md-end">
 
-            <span class="fw-semibold"> Total: R$ {{ this.injetarCarrinho.somarValores() }} </span>
+          <span class="badge bg-dark"> {{ injetarCarrinho.obterQuantidade() }} item(s) </span>
 
-            @if (injetaRouter.url !== '/checkout' && injetaRouter.url !== '/confirm') {
-              <button class="btn btn-dark btn-sm px-3" [routerLink]="['/checkout']">
-                Finalizar compra
-              </button>
-              <button class="btn btn-outline-dark btn-sm px-3" [routerLink]="['']">
-                Continuar comprando
-              </button>
+          <span class="fw-bold text-success">
+            {{ injetarCarrinho.somarValores() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+          </span>
 
-              <button class="btn btn-outline-dark btn-sm px-3" (click)="limparCarrinho()">
-                Esvaziar 🛒
-              </button>
-            }
-          </div>
-        }
-      </div>
+          @if (injetaRouter.url !== '/checkout' && injetaRouter.url !== '/confirm') {
+            <button class="btn btn-dark btn-sm py-0 px-2" [routerLink]="['/checkout']">
+              Finalizar compra
+            </button>
+
+            <button class="btn btn-outline-dark btn-sm py-0 px-2" [routerLink]="['']">
+              Continuar comprando
+            </button>
+
+            <button class="btn btn-outline-danger btn-sm py-0 px-2" (click)="limparCarrinho()">
+              🗑
+            </button>
+          }
+        </div>
+      }
     </div>
   </div>
-</header>
+</div>

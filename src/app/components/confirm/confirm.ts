@@ -36,5 +36,6 @@ export class Confirm {
   fecharPedido() {
     alert('Obrigado pela compra! Volte sempre!');
     this.router.navigate(['/']);
+    this.cartService.limparCarrinho();
   }
 }

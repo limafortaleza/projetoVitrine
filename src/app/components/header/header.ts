@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { Cart } from '../../services/cartService';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterModule],
+  imports: [RouterModule,CommonModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

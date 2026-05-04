@@ -1,0 +1,11 @@
+@media (max-width :768px) {
+.confirmar{
+  display: flex; /* Essencial: ativa o flexbox apenas no mobile */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+
+}
+}

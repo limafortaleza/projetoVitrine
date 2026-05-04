@@ -1,47 +1,40 @@
 @if (produtoRecebido()) {
-  <div
-    class="card mx-auto mt-5 border border-light-subtle shadow-sm rounded-4 p-4 bg-white"
-    style="max-width: 22rem"
-  >
-    <h5 class="card-title text-center mb-4 fw-bold text-dark">
-      {{ produtoRecebido().title }}
-    </h5>
+  <div class="container  border border-light-subtle shadow-sm rounded-4 p-4">
+    <div class="row meus-detalhes">
+      <!-- 1ª COLUNA -> TÍTULO E IMAGEM -->
 
-    <div class="text-center mb-4">
-      <img
-        [src]="produtoRecebido().image"
-        class="img-fluid"
-        style="max-height: 220px; object-fit: contain"
-        alt="Imagem do produto"
-      />
-    </div>
+      <div class="col-6">
+        <h5 class="card-title text-center mb-4 fw-bold text-dark">
+          {{ produtoRecebido().title }}
+        </h5>
 
-    <div class="card-body text-center p-0">
-      <h3 class="fw-bold mb-2">{{ produtoRecebido().price | currency: 'BRL' }}</h3>
-
-      <p class="text-muted small text-uppercase mb-3">
-        Categoria: <strong>{{ produtoRecebido().category }}</strong>
-      </p>
-      <p><strong>Avaliação:</strong> ⭐ {{ produtoRecebido().rating.rate }} / 5</p>
-      <p><strong>Total de Avaliações:</strong> {{ produtoRecebido().rating.count }}</p>
-
-      <p class="text-secondary small mb-4 line-clamp">
-        {{ produtoRecebido().description }}
-      </p>
-
-      <div class="container">
-        <div class="row gap-4 justify-content-center">
-          <button
-            (click)="adicionarAoCarrinho(produtoRecebido())"
-            class="btn btn-dark w-100 rounded-3 py-2 fw-semibold shadow-sm"
-          >
-            Adicionar item
-          </button>
-
-          <button [routerLink]="['']" class="btn btn-outline-secondary w-100 mt-2">
-            Voltar para vitrine
-          </button>
+        <div class="text-center mb-4">
+          <img [src]="produtoRecebido().image" class="img-fluid" alt="Imagem do produto" />
         </div>
+      </div>
+
+      <!-- 2ª COLUNA -> PREÇO, CATEGORIA E BOTOES -->
+
+      <div class="col-6">
+        <h3 class="fw-bold mb-2">
+          {{ produtoRecebido().price | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+        </h3>
+        <p class="text-muted small text-uppercase mb-3">
+          Categoria: <strong>{{ produtoRecebido().category }}</strong>
+        </p>
+        <p><strong>Avaliação:</strong> ⭐ {{ produtoRecebido().rating.rate }} / 5</p>
+        <p><strong>Total de Avaliações:</strong> {{ produtoRecebido().rating.count }}</p>
+        <p class="text-secondary small mb-4 line-clamp">{{ produtoRecebido().description }}</p>
+        <button
+          (click)="adicionarAoCarrinho(produtoRecebido())"
+          class="btn btn-dark w-100 rounded-3 py-2 fw-semibold shadow-sm"
+        >
+          Adicionar item
+        </button>
+
+        <button [routerLink]="['']" class="btn btn-outline-secondary w-100 mt-2">
+          Voltar para vitrine
+        </button>
       </div>
     </div>
   </div>

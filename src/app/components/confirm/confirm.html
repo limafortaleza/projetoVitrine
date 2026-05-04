@@ -1,34 +1,52 @@
-<div class="container">
-  <div class="row">
+<div class="container bg-ligth border border-light-subtle shadow-sm rounded-4 p-4">
+  <div class="row confirmar">
     <div class="col-6">
       <h2>Resumo do Pedido</h2>
-
       <div>
         @for (item of itens$ | async; track item.id; let i = $index) {
-          <p>Item {{ i + 1 }} - {{ item.title }} - $ {{ item.price }}</p>
+          <p>
+            Item {{ i + 1 }} - {{ item.title }} -
+            {{ item.price | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+          </p>
         }
+
+        <h4 class="fw-bold text-success">
+          Total: {{ total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+        </h4>
       </div>
 
-      <h4>Total: {{ total }}</h4>
+      <div class="row mt-3">
+        <div class="col-6">
+          <button (click)="fecharPedido()" class="btn btn-outline-dark btn-sm px-3">
+            Fechar Pedido
+          </button>
+        </div>
 
-      <button (click)="fecharPedido()" class="btn btn-outline-dark btn-sm px-3">Fechar Pedido</button>
-
-      <button class="btn btn-outline-dark btn-sm px-3" (click)="cancelaPedido()">
-        Cancelar Pedido
-      </button>
+        <div class="col-6">
+          <button class="btn btn-outline-dark btn-sm px-3" (click)="cancelaPedido()">
+            Cancelar Pedido
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="col-6">
       <h2>Dados do Cliente</h2>
-      <p>Nome: <strong>{{ dados.nome }}</strong></p>
-      <p>Email: <strong>{{ dados.email }}</strong></p>
-      <p>Endereço: <strong>{{ dados.endereco }}</strong></p>
-      <p>Nº cartão de crédito: <strong>{{ dados.numeroCartao }}</strong></p>
+      <p>
+        Nome: <strong>{{ dados.nome }}</strong>
+      </p>
+      <p>
+        Email: <strong>{{ dados.email }}</strong>
+      </p>
+      <p>
+        Endereço: <strong>{{ dados.endereco }}</strong>
+      </p>
+      <p>
+        Nº cartão de crédito: <strong>{{ dados.numeroCartao }}</strong>
+      </p>
       <button class="btn btn-outline-dark btn-sm px-3" (click)="alterarDadosCliente()">
         Alterar Dados
       </button>
-  </div>
     </div>
-
-
+  </div>
 </div>
