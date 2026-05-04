@@ -10,11 +10,12 @@ export class Cart {
   private itensSubject = new BehaviorSubject<any[]>([]);
   itens$ = this.itensSubject.asObservable();
 
-  // itens: any[] = [];
 
   adicionarAoCarrinho(produto: any) {
     const itensAtuais = this.itensSubject.value;
     this.itensSubject.next([...itensAtuais, produto]);
+
+
   }
 
   somarValores() {
@@ -24,6 +25,11 @@ export class Cart {
     });
     return total;
   }
+
+  listarItensAdicionados() {
+    return this.itensSubject.value;
+  }
+
 
   obterQuantidade(): number {
     return this.itensSubject.value.length;

@@ -1,0 +1,17 @@
+<div class="container">
+
+  <h2>Resumo do Pedido</h2>
+
+  <div>
+    @for( item of itens$ | async ;track item.id ){
+      <p>{{ item.title }} - $ {{ item.price }} </p>
+
+    }
+  </div>
+
+  <h4>Total: $ {{ total }}</h4>
+
+
+  <button class="btn btn-outline-dark btn-sm px-3">Fechar Pedido</button>
+
+</div>

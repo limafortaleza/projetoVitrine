@@ -12,14 +12,13 @@ import { RouterModule } from '@angular/router';
   styleUrl: './details.css',
 })
 export class Details implements OnInit {
-  route = inject(ActivatedRoute);
-  injetaProdutos = inject(ProductsService);
-  injetaCarrinho = inject(Cart);
+  private route = inject(ActivatedRoute);
+  private injetaProdutos = inject(ProductsService);
+  private injetaCarrinho = inject(Cart);
 
   adicionarAoCarrinho(produto: any) {
     this.injetaCarrinho.adicionarAoCarrinho(produto);
-    console.log(produto);
-    // alert('Produto adicionado ao carrinho!');
+    // console.log(produto);
   }
 
   removerDoCarrinho(index: number) {
@@ -36,7 +35,7 @@ export class Details implements OnInit {
       // Se a requisição der certo, entra no 'next'
       next: (produto) => {
         this.produtoRecebido.set(produto);
-        console.log('Produto carregado com sucesso:', this.produtoRecebido);
+        console.log('Produto carregado com sucesso:');
       },
       // Se a requisição der erro, entra no 'error'
       error: (erro) => {

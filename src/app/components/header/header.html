@@ -22,15 +22,18 @@
 
             <span class="fw-semibold"> Total: R$ {{ this.injetarCarrinho.somarValores() }} </span>
 
-            <button class="btn btn-dark btn-sm px-3" [routerLink]="['/checkout']"]>Finalizar compra</button>
+            @if (!injetaRouter.url.includes('checkout')) {
+              <button class="btn btn-dark btn-sm px-3" [routerLink]="['/checkout']">
+                Finalizar compra
+              </button>
+              <button class="btn btn-outline-dark btn-sm px-3" [routerLink]="['']">
+                Continuar comprando
+              </button>
 
-            <button class="btn btn-outline-dark btn-sm px-3" [routerLink]="['']">
-              Continuar comprando
-            </button>
-
-            <button class="btn btn-outline-dark btn-sm px-3" (click)="limparCarrinho()">
-              Esvaziar 🛒
-            </button>
+              <button class="btn btn-outline-dark btn-sm px-3" (click)="limparCarrinho()">
+                Esvaziar 🛒
+              </button>
+            }
           </div>
         }
       </div>
