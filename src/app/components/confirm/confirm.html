@@ -1,17 +1,34 @@
 <div class="container">
+  <div class="row">
+    <div class="col-6">
+      <h2>Resumo do Pedido</h2>
 
-  <h2>Resumo do Pedido</h2>
+      <div>
+        @for (item of itens$ | async; track item.id; let i = $index) {
+          <p>Item {{ i + 1 }} - {{ item.title }} - $ {{ item.price }}</p>
+        }
+      </div>
 
-  <div>
-    @for( item of itens$ | async ;track item.id ){
-      <p>{{ item.title }} - $ {{ item.price }} </p>
+      <h4>Total: {{ total }}</h4>
 
-    }
+      <button (click)="fecharPedido()" class="btn btn-outline-dark btn-sm px-3">Fechar Pedido</button>
+
+      <button class="btn btn-outline-dark btn-sm px-3" (click)="cancelaPedido()">
+        Cancelar Pedido
+      </button>
+    </div>
+
+    <div class="col-6">
+      <h2>Dados do Cliente</h2>
+      <p>Nome: <strong>{{ dados.nome }}</strong></p>
+      <p>Email: <strong>{{ dados.email }}</strong></p>
+      <p>Endereço: <strong>{{ dados.endereco }}</strong></p>
+      <p>Nº cartão de crédito: <strong>{{ dados.numeroCartao }}</strong></p>
+      <button class="btn btn-outline-dark btn-sm px-3" (click)="alterarDadosCliente()">
+        Alterar Dados
+      </button>
   </div>
+    </div>
 
-  <h4>Total: $ {{ total }}</h4>
-
-
-  <button class="btn btn-outline-dark btn-sm px-3">Fechar Pedido</button>
 
 </div>

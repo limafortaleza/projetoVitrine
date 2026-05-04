@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { Cart } from '../../services/cartService';
+import { Router } from '@angular/router';
+import { Clientes } from '../../services/clientes';
 
 @Component({
   selector: 'app-checkout',
@@ -10,9 +10,11 @@ import { Cart } from '../../services/cartService';
   styleUrl: './checkout.css',
 })
 export class Checkout {
-  cartService = inject(Cart);
-
   constructor(private router: Router) {}
+
+  //Criei uma service para armazenar os dados dos clientes e compartilhar com o component de confirmação do pedido (componente "Confirm")
+  injetaCliente$ = inject(Clientes);
+  dados!: any;
 
   checkoutForm = new FormGroup({
     nome: new FormControl('', [Validators.required, Validators.minLength(3)]),
@@ -30,13 +32,16 @@ export class Checkout {
     ]),
   });
 
-  finalizarPedido() {
+  confirmarDados() {
+    // Verifica se o formulário é válido
     if (this.checkoutForm.valid) {
+      this.dados = this.checkoutForm.value;
       console.log('Pedido finalizado!', this.checkoutForm.value); //dados do cliente
-      alert('Compra realizada com sucesso!');
       this.checkoutForm.reset(); // Limpa o formulário
       this.router.navigate(['/confirm']);
-      
+      this.injetaCliente$.setClientes(this.dados);
+      console.log(this.dados);
+
     } else {
       // Força a mostrar os erros se o usuário tentar burlar
       this.checkoutForm.markAllAsTouched();
@@ -44,7 +49,7 @@ export class Checkout {
   }
 
   cancelarPedido() {
-    this.cartService.limparCarrinho();
+    // this.cartService.limparCarrinho();
     this.router.navigate(['/']);
   }
 }

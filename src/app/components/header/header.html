@@ -22,7 +22,7 @@
 
             <span class="fw-semibold"> Total: R$ {{ this.injetarCarrinho.somarValores() }} </span>
 
-            @if (!injetaRouter.url.includes('checkout')) {
+            @if (injetaRouter.url !== '/checkout' && injetaRouter.url !== '/confirm') {
               <button class="btn btn-dark btn-sm px-3" [routerLink]="['/checkout']">
                 Finalizar compra
               </button>
