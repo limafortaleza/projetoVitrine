@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 export class ProductsService {
   http = inject(HttpClient);
 
-  
+
 
   apiUrl = 'https://fakestoreapi.com/products';
 

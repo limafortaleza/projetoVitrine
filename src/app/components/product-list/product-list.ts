@@ -19,10 +19,11 @@ export class ProductList implements OnInit {
   busca = new FormControl('');
 
   //fazendo a busca de produtos por filtro de nome do produto:
+  //!Pesquisei, não entendi bem.
 
   produtosFiltrados$ = this.busca.valueChanges.pipe(
     startWith(''), //começa a busca vazio
-    debounceTime(600),
+    debounceTime(600),//tempo de resposta
     distinctUntilChanged(), //Ele evita emitir valores repetidos consecutivos.
 
     switchMap((termo) =>
@@ -38,7 +39,6 @@ export class ProductList implements OnInit {
   listaProdutos: any[] = [];
 
   carregando: boolean = true;
-  efiltro: boolean = false;
 
   ngOnInit(): void {
     console.log('Pedindo produtos para a API');
@@ -53,22 +53,14 @@ export class ProductList implements OnInit {
         // Pegamos a resposta da API e guardamos no array vazio
 
         this.carregando = false; //desliga o carregamento quando os dados chegarem
-        this.efiltro = true;
       },
       error: (erro: any) => {
         console.log('Ops, deu ruim', erro);
+        alert(
+          'Não foi possível carregar os dados do servidor. Verifique sua conexão e tente novamente.',
+        );
         this.carregando = false; // importante: não deixar o loading preso
-        alert('Ops, deu ruim');
       },
     });
   }
-
-  //recebe os dados que vem do filho (product-card) - no caso o array da service emitido pelo OUTPUT
-  //o detalhe armazena o proprio array
-
-  // receberDetalhes(detalhes: any) {
-  //   this.produtoSelecionadoId = detalhes.id;
-  //   // console.log(this.produtoSelecionadoId);
-  //   // console.log(this.produtos);
-  // }
 }
