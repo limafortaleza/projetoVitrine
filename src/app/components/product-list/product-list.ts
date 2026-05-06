@@ -23,7 +23,7 @@ export class ProductList implements OnInit {
 
   produtosFiltrados$ = this.busca.valueChanges.pipe(
     startWith(''), //começa a busca vazio
-    debounceTime(600),//tempo de resposta
+    debounceTime(600), //tempo de resposta
     distinctUntilChanged(), //Ele evita emitir valores repetidos consecutivos.
 
     switchMap((termo) =>

@@ -25,7 +25,7 @@ export class Details implements OnInit {
     this.injetaCarrinho.removerItem(index);
   }
 
-  produtoRecebido = signal<any>(null);
+  produtoRecebido = <any>(null);
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
